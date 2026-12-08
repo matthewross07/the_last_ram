@@ -132,7 +132,7 @@
     <p class="pitch">Last year the university closed a $54 million hole in its budget.<br>This year the hole is back, and it is bigger.<br>Everyone in town has a suspect. You have a flashlight.</p>
     <button class="go" id="startBtn" type="button">Take the case</button>
     <p class="fine">Walk: ← → or tap the street · Investigate: E or tap · About 15 minutes, best with sound and a mouse.<br>
-      Every number comes from public CSU and State of Colorado documents, as of November 20, 2026.<br>
+      Budget numbers come from public CSU and State of Colorado documents, as of November 20, 2026. News through December 8.<br>
       An independent game. Not a Colorado State University publication.</p>
   </div>
 </div>
@@ -293,13 +293,17 @@ const CARCOL = ['#7d4f4f', '#4f6b7d', '#8a8a92', '#5a7a5e', '', '#9a7b4a', '#565
 const SUS = {
   pay: { label: 'payouts', src: 'news reports',
     intro: ['Three golden parachutes, tangled in an elm. A president, a provost and a football coach floated out of town on these.',
+            'Not the coach in this month\'s headlines. The one before.',
             'The whole campus is sore about it. I don\'t blame them.'],
     ask: 'Cut all three down. How much of the hole do they fill? Place your bet on the gauge.',
     after: ['Reported at $2.9 million, all three together. About a twentieth of the hole.',
             'And it was paid once. The hole opens every year.'] },
   ath: { label: 'athletics', src: 'CSU document',
-    intro: ['The stadium. Loudest thing in town, even with nobody in it.',
-            'People say sports ate the budget. And it\'s true that the general fund writes athletics a check every year.'],
+    intro: ['The stadium. Loudest thing in town, and louder this month.',
+            'The university fired its football coach for cause after one season, and the athletic director the day after.',
+            'It says staff were demeaned and that medical decisions for athletes weren\'t kept independent. Both dispute it. Both have sued.',
+            'That part isn\'t about money, and it isn\'t mine to judge. But it\'s why nobody in this town wants to be told athletics is only a line in a budget.',
+            'So here is the line. Every year the general fund writes athletics a check.'],
     ask: 'Pull the breaker on the whole check. How much of the hole does that fill?',
     after: ['$17.2 million. Ten years ago it was $9.7 million. That is real money.',
             'It is also about a quarter of the hole. And the bonds on this place come due whether anybody plays or not.'] },
@@ -326,7 +330,9 @@ const FOOT = {
         'A question about trust and a question about arithmetic are different questions. Both are fair. Only one of them is my case.'],
   ath: ['The athletics books, fiscal 2025. $74.7 million came in. Forty-three cents of every dollar was the university\'s own support and student fees.',
         'And the department owes $207 million on its buildings. It paid $10.9 million on those bonds that year.',
-        'A real cost, and a fair argument. Still a quarter of the hole on its best day.'],
+        'And the lawsuit. The coach\'s filing says his contract calls for about $8 million if a court finds there was no cause. The university says there was, and that it will fight.',
+        'If that bill ever comes due it\'s about an eighth of one year\'s hole, paid once. Nobody has said which pocket it would come out of. It isn\'t in my gauge, because nobody knows yet.',
+        'Real costs, and a fair argument. The yearly check is still a quarter of the hole on its best day.'],
   adm: ['Did the staff outgrow the students? Depends who is counting.',
         'The filing the university sends the state says staff up 7%, students up 6.6%. Its own Fact Book says faculty up 13% and other staff up nearly 20%.',
         'Same university, two ledgers. They count part-timers differently, and I couldn\'t square them.',
@@ -1116,6 +1122,8 @@ async function sceneIntro() {
   await say('Tonight\'s case is a hole in the university\'s budget. Sixty-one million dollars a year. Maybe seventy-one.');
   await say('They closed one nearly that size last year. It cost 161 positions. Then it opened right back up.');
   await say('This one is bigger than the whole general-fund budget of the College of Liberal Arts. The largest college they have.');
+  await say('It\'s been a loud season. A president on the way out. A football coach and an athletic director fired a day apart, and both of them in court by the weekend.');
+  await say('Those are questions about trust. Mine is about arithmetic. But I\'d be a poor detective if I pretended I couldn\'t hear the noise.');
   await say('Everybody in town has a suspect. I\'ll hear them all out.');
   st.act = 1; refreshHUD(); toast('Walk with ← → or tap the street · follow the amber lights · E to investigate', 10);
 }
@@ -1338,8 +1346,9 @@ function buildFile() {
     <details><summary>The evidence, with where each number comes from</summary><ul>
       <li>Projected gap for fiscal year 2028: $61.3 million to $70.7 million. <em>CSU document</em></li>
       <li>This year's gap, $54.3 million, was closed with $39.2 million of permanent cuts (160.58 positions) and $15.1 million of one-time money. <em>CSU document</em></li>
-      <li>Three reported separation payouts (a president, a provost, a football coach): $2.9 million, paid once. <em>News reports</em></li>
+      <li>Three reported separation payouts (a president, a provost, an earlier football coach): $2.9 million, paid once. <em>News reports</em></li>
       <li>Athletics' general-fund allocation: $17.2 million in FY26, $9.7 million in FY15. <em>CSU document</em></li>
+      <li>December 2026: the university dismissed its head football coach for cause after one season and, a day later, its athletic director. Both have sued. The coach's suit says his contract calls for about $8 million if the dismissal was without cause; the university says it will defend its decision. Contested and undecided, so it is not in the gauge. <em>CSU statement · news reports</em></li>
       <li>Debt payments from the general fund: $31.9 million in FY26, $10.2 million in FY15. <em>CSU document</em></li>
       <li>Central administration ("Institutional Support") on the general campus budget: $31.4 million and 209 full-time positions in FY15; $61.0 million and 325 at the FY24 peak; $47.5 million and 239 in FY26; 187 positions in the FY27 estimate. <em>CSU document</em></li>
       <li>Rolling that bill back to FY15 dollar for dollar: $16.1 million. With FY15 put into FY26 prices (CPI-U, up about 38%): about $4.1 million. <em>Our arithmetic</em></li>
@@ -1350,7 +1359,7 @@ function buildFile() {
       <li>The last $21.2 million is what remains after the two pieces above; CSU has not published line items. <em>Our arithmetic</em></li>
       <li>Amendment 87, Proposition NN and Proposition 137: none dedicates money to university operating budgets. <em>State document</em></li>
     </ul></details>
-    <p class="fine" style="margin:18px 0 0;max-width:none">An independent game built on an independent analysis. Not affiliated with, reviewed by, or speaking for Colorado State University. Figures as of November 20, 2026. The university's projection is a first estimate and will change.</p>
+    <p class="fine" style="margin:18px 0 0;max-width:none">An independent game built on an independent analysis. Not affiliated with, reviewed by, or speaking for Colorado State University. Budget figures as of November 20, 2026; news through December 8, 2026. The university's projection is a first estimate and will change.</p>
     <div class="actions"><button class="go" id="dawnBtn" type="button">Walk the street at dawn</button><button class="btn" id="againBtn" type="button">Take the case again</button></div>`;
   $('dawnBtn').onclick = () => $('fileOv').classList.add('hidden');
   $('againBtn').onclick = () => location.reload();
